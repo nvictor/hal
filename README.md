@@ -1,5 +1,5 @@
 # Harmonic Architecture Language (HAL)
-**Version:** 1.1.0
+**Version:** 2.0.0
 
 HAL is a compact notation for describing harmonic center and harmonic motion across a song form.
 
@@ -9,8 +9,7 @@ It captures section-level tonal gravity, transitions, and resolution trends. It 
 
 ```text
 HAL ::= <Section>+
-Section ::= <Name> ":" [<CenterState>] "(" <Motion> ")"
-Name ::= <Text>
+Section ::= [<CenterState>] "(" <Motion> ")"
 CenterState ::= ("=" | "⇄" | "⊃" | "↗" | "↘" | "→") <Chord>
 Motion ::= <Phrase> ("," <Phrase>)*
 Phrase ::= <Chord> (<Operator> <Chord>)*
@@ -21,10 +20,18 @@ Operator ::= "=" | "⇄" | "→"
 Example:
 
 ```text
-Verse: ⇄Am (Am ⇄ F → G)
+⇄Am (Am ⇄ F → G)
 ```
 
 The center-state prefix describes the section's harmonic gravity. The motion inside parentheses describes chord-to-chord movement.
+
+Section names are outside HAL. Use any headings, labels, or layout in the surrounding document. For example:
+
+**the part where everything falls apart**
+
+```text
+↗E (Am → Dm → F → E)
+```
 
 ## Symbols
 
@@ -55,11 +62,12 @@ Use in-line operators inside parentheses to describe movement between chords.
 
 ## Rules
 
-- A section must have a name.
+- Each parenthesized motion, with its optional center-state prefix, defines one section.
+- Section names and labels belong to the surrounding document, not the notation.
 - Chord motion must be contained in parentheses.
 - The center-state prefix sets the context for the whole section.
 - Operators define the type of motion, not exact duration.
-- If no new center is declared, the previous center is assumed to persist.
+- If no new center is declared, the previous center persists across sections.
 - HAL intentionally avoids Roman numerals to keep focus on flow over theory.
 - Use `=X (X)` for a static center with no motion.
 - Use `=X (X = X)` only when explicitly showing sustained or pedal motion.
@@ -68,7 +76,6 @@ Use in-line operators inside parentheses to describe movement between chords.
 
 Live shorthand is for fast capture while listening. Canonical HAL should use the full symbols.
 
-- Omit section names when capturing only a tonal roadmap.
 - Use `~` for `⇄`.
 - Use `>` for `→`.
 
@@ -81,24 +88,71 @@ Example:
 Canonical form:
 
 ```text
-Section: ⇄Am (Am ⇄ F → G)
+⇄Am (Am ⇄ F → G)
 ```
 
 ## Examples
 
 ### Fictional song in A minor
 
+**Intro**
+
 ```text
-Intro: =Am (Am)
-Verse: ⇄Am (Am ⇄ F)
-Verse 2: ⊃Am (Am ⇄ F → Dm)
-Pre: ↗E (Am → Dm → F → E)
-Chorus: ⇄E (E ⇄ G)
-Post: =E (E)
-Bridge: →C (E → F → C)
-Break: =C (C)
-Final Chorus: ↗E (C → Am → E ⇄ G)
-Outro: ↘Am (E → Am)
+=Am (Am)
+```
+
+**Verse**
+
+```text
+⇄Am (Am ⇄ F)
+```
+
+**Verse 2**
+
+```text
+⊃Am (Am ⇄ F → Dm)
+```
+
+**Pre**
+
+```text
+↗E (Am → Dm → F → E)
+```
+
+**Chorus**
+
+```text
+⇄E (E ⇄ G)
+```
+
+**Post**
+
+```text
+=E (E)
+```
+
+**Bridge**
+
+```text
+→C (E → F → C)
+```
+
+**Break**
+
+```text
+=C (C)
+```
+
+**Final Chorus**
+
+```text
+↗E (C → Am → E ⇄ G)
+```
+
+**Outro**
+
+```text
+↘Am (E → Am)
 ```
 
 Tonal roadmap:
@@ -111,40 +165,88 @@ Tonal roadmap:
 
 "Holy Forever" (Bethel Music & Jenn Johnson):
 
+**Intro**
+
 ```text
-Intro: ⊃Bb (Bb → C → Am → Dm → C)
-Verse: ⊃F (F → Bb → C → Dm → C → Bb → F)
+⊃Bb (Bb → C → Am → Dm → C)
+```
+
+**Verse**
+
+```text
+⊃F (F → Bb → C → Dm → C → Bb → F)
 ```
 
 ### Way Maker
 
 "Way Maker" (Leeland):
 
+**Intro, Verse, Chorus**
+
 ```text
-Intro, Verse, Chorus: ⊃E (A → E → B → C#m)
-Build: ⊃E (A → G#m → B → C#m)
+⊃E (A → E → B → C#m)
+```
+
+**Build**
+
+```text
+⊃E (A → G#m → B → C#m)
 ```
 
 ### What A Beautiful Name
 
 "What A Beautiful Name" (Hillsong Worship):
 
+**Intro**
+
 ```text
-Intro: =D (D)
-Verse: ⊃D (D → G → Bm → A → Bm → C#° → D)
-Chorus: ⊃D (D → A → Bm → A → G → F#m → A → Bm → A → G)
-Bridge: ⊃G (G → A → Bm → F#m → G → A → Bm → A)
+=D (D)
+```
+
+**Verse**
+
+```text
+⊃D (D → G → Bm → A → Bm → C#° → D)
+```
+
+**Chorus**
+
+```text
+⊃D (D → A → Bm → A → G → F#m → A → Bm → A → G)
+```
+
+**Bridge**
+
+```text
+⊃G (G → A → Bm → F#m → G → A → Bm → A)
 ```
 
 ### Wings Of Death / Introduction
 
 "Wings Of Death / Introduction" (Jeroen Hippel):
 
+**Intro**
+
 ```text
-Intro: =Am (Am)
-Verse: ⇄C (C → B° → Am → C → B°)
-Inter: ⇄Am (Am → Dm → C → Am → G → Am)
-Chorus: ⇄Am (
+=Am (Am)
+```
+
+**Verse**
+
+```text
+⇄C (C → B° → Am → C → B°)
+```
+
+**Inter**
+
+```text
+⇄Am (Am → Dm → C → Am → G → Am)
+```
+
+**Chorus**
+
+```text
+⇄Am (
     Am → C → B° → Am → G → Am → Em,
     C → Em → Dm → Em → Dm → Em,
     Em → Dm → C → Am → G → Am,
@@ -154,11 +256,11 @@ Chorus: ⇄Am (
 
 ## Quick Reference
 
-- `Verse: ⇄Am (Am ⇄ F → G)`: Section with oscillating A minor center and directed motion toward G.
-- `Intro: =Am (Am)`: Static A minor center with no chord motion.
-- `Section: =X (X = X)`: Static center with explicit sustain or pedal motion.
-- `Bridge: →C (E → F → C)`: Section transitioning from the previous center to C.
-- `Final Chorus: ↗E (C → Am → E ⇄ G)`: Section building harmonic tension toward E.
-- `Outro: ↘Am (E → Am)`: Section releasing harmonic tension toward A minor.
-- `Chorus: ⇄Am (Am → C → B° → Am, C → Em → Dm)`: Section with two phrase groups.
+- `⇄Am (Am ⇄ F → G)`: Section with oscillating A minor center and directed motion toward G.
+- `=Am (Am)`: Static A minor center with no chord motion.
+- `=X (X = X)`: Static center with explicit sustain or pedal motion.
+- `→C (E → F → C)`: Section transitioning from the previous center to C.
+- `↗E (C → Am → E ⇄ G)`: Section building harmonic tension toward E.
+- `↘Am (E → Am)`: Section releasing harmonic tension toward A minor.
+- `⇄Am (Am → C → B° → Am, C → Em → Dm)`: Section with two phrase groups.
 - `~Am (Am~F>G)`: Live shorthand for `⇄Am (Am ⇄ F → G)`.
