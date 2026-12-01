@@ -1,19 +1,21 @@
 # Harmonic Architecture Language (HAL)
-**Version:** 2.0.0
+**Version:** 2.1.0
 
 HAL is a compact notation for describing harmonic center and harmonic motion across a song form.
 
-It captures section-level tonal gravity, transitions, and resolution trends. It does not capture bar-level timing, voice leading, exact rhythm, or Roman numeral function.
+It captures section-level tonal gravity, transitions, resolution trends, and chord durations. It does not capture tempo, meter, voice leading, strumming rhythm, or Roman numeral function.
 
 ## Syntax
 
 ```text
 HAL ::= <Section>+
 Section ::= [<CenterState>] "(" <Motion> ")"
-CenterState ::= ("=" | "⇄" | "⊃" | "↗" | "↘" | "→") <Chord>
+CenterState ::= ("=" | "⇄" | "⊃" | "↗" | "↘" | "→") <Center>
 Motion ::= <Phrase> ("," <Phrase>)*
 Phrase ::= <Chord> (<Operator> <Chord>)*
-Chord ::= <ChordName> ["↑" | "↓"]
+Center ::= <ChordName> ["↑" | "↓"]
+Chord ::= <Center> [":" <Beats>]
+Beats ::= <PositiveInteger> ["/" <PositiveInteger>]
 Operator ::= "=" | "⇄" | "→"
 ```
 
@@ -54,6 +56,19 @@ Use in-line operators inside parentheses to describe movement between chords.
 - `⇄`: Oscillation.
 - `→`: Directed progression.
 
+### Durations
+
+Add `:` and a number of beats after a chord inside the motion.
+
+- `Am`: 1 beat, the default.
+- `Am:4`: 4 beats.
+- `Am:1/2`: Half a beat.
+- `Am↑:2`: Octave mark first, then the duration.
+
+```text
+⇄Am (Am:4 ⇄ F:2 → G:2)
+```
+
 ### Modifiers
 
 - `↑`: Chord displaced up an octave.
@@ -66,7 +81,9 @@ Use in-line operators inside parentheses to describe movement between chords.
 - Section names and labels belong to the surrounding document, not the notation.
 - Chord motion must be contained in parentheses.
 - The center-state prefix sets the context for the whole section.
-- Operators define the type of motion, not exact duration.
+- Operators define the type of motion. Durations belong to chords.
+- Write `:1` only when it helps reading. Canonical HAL omits it.
+- The center chord takes no duration.
 - If no new center is declared, the previous center persists across sections.
 - HAL intentionally avoids Roman numerals to keep focus on flow over theory.
 - Use `=X (X)` for a static center with no motion.
@@ -258,6 +275,7 @@ Tonal roadmap:
 
 - `⇄Am (Am ⇄ F → G)`: Section with oscillating A minor center and directed motion toward G.
 - `=Am (Am)`: Static A minor center with no chord motion.
+- `Am:4`: A minor held for 4 beats.
 - `=X (X = X)`: Static center with explicit sustain or pedal motion.
 - `→C (E → F → C)`: Section transitioning from the previous center to C.
 - `↗E (C → Am → E ⇄ G)`: Section building harmonic tension toward E.
